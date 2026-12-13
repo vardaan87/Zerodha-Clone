@@ -3,18 +3,26 @@ import { Link } from "react-router-dom";
 const Team = () => {
   return (
     <div className="container">
-      <div className="row border-top p-5">
-        <h1 className="text-center mt-5 fs-2 mb-5">People</h1>
-        <div className="col  text-center">
+      <div className="row border-top p-5 align-items-center">
+        <div className="col-12">
+          <h1 className="text-center mt-5 fs-2 mb-5">People</h1>
+        </div>
+        <div className="col-12 col-md-4 text-center mb-4 mb-md-0">
           <img
             src="images/myimage.jpg"
             alt="Mukul Kumar"
-            className=" rounded-circle h-50 w-50"
+            className="img-fluid rounded-circle"
+            style={{
+              width: "220px",
+              height: "220px",
+              objectFit: "cover",
+              objectPosition: "center top",
+            }}
           />
-          <h3 className="mt-5 fcol">Mukul Kumar</h3>
+          <h3 className="mt-4 fcol">Mukul Kumar</h3>
           <h5 className="fs-6 fcol">Founder & CEO</h5>
         </div>
-        <div className="col text-muted lh-base">
+        <div className="col-12 col-md-8 text-muted lh-base">
           <p>
             Mukul built the Zerodha clone in 2025 to overcome the hurdles he
             faced during his decade long stint as a trader. Today, Zerodha has

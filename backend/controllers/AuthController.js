@@ -1,6 +1,7 @@
 const User = require("../model/UserModel");
 const { createSecretToken } = require("../utils/SecretToken");
 const bcrypt = require("bcrypt");
+const jwt = require("jsonwebtoken");
 
 module.exports.Signup = async (req, res, next) => {
   try {
@@ -49,5 +50,39 @@ module.exports.Login = async (req, res, next) => {
     next();
   } catch (error) {
     console.error(error);
+  }
+};
+
+module.exports.Logout = (req, res) => {
+  res.clearCookie("token", {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: false,
+  });
+
+  return res.json({ success: true });
+};
+
+module.exports.Verify = async (req, res) => {
+  const token = req.cookies.token;
+
+  if (!token) {
+    return res.json({ status: false });
+  }
+
+  try {
+    const decoded = jwt.verify(token, process.env.TOKEN_KEY);
+    const user = await User.findById(decoded.id).select("username");
+
+    if (!user) {
+      return res.json({ status: false });
+    }
+
+    return res.json({
+      status: true,
+      user: user.username,
+    });
+  } catch (err) {
+    return res.json({ status: false });
   }
 };

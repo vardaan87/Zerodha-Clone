@@ -3,6 +3,9 @@ import LeftSection from "./LeftSection";
 import RightSection from "./RightSection";
 import Universe from "./Universe";
 
+const dashboardUrl =
+  import.meta.env.VITE_DASHBOARD_URL || "http://localhost:5174";
+
 const ProductsPage = () => {
   return (
     <>
@@ -11,7 +14,7 @@ const ProductsPage = () => {
         imageUrl="images/kite.png"
         productName="Kite"
         productDescription="Our ultra-fast flagship trading platform with streaming market data, advanced charts, an elegant UI, and more. Enjoy the Kite experience seamlessly on your Android and iOS devices."
-        tryDemo=""
+        tryDemo={dashboardUrl}
         learnMore=""
         googlePlay=""
         appStore=""

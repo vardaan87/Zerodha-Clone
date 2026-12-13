@@ -8,6 +8,12 @@ const Navbar = () => {
   const [cookies, removeCookie] = useCookies([]);
   const [username, setUsername] = useState(null);
 
+  const navLinkClass = ({ isActive }) =>
+    isActive
+      ? "nav-link active text-primary fw-semibold"
+      : "nav-link text-muted";
+  const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
   useEffect(() => {
     const verifyCookie = async () => {
       if (!cookies.token) {
@@ -47,7 +53,7 @@ const Navbar = () => {
   return (
     <nav className="navbar navbar-expand-lg bg-body-tertiary border-bottom sticky-top">
       <div className="container p-1">
-        <NavLink className="navbar-brand" to="/">
+        <NavLink className="navbar-brand" to="/" onClick={scrollToTop}>
           <img src="images/logo.svg" alt="Zerodha Logo" className="w-25" />
         </NavLink>
 
@@ -63,25 +69,29 @@ const Navbar = () => {
         <div className="collapse navbar-collapse" id="navbarSupportedContent">
           <ul className="navbar-nav ms-auto mb-2 mb-lg-0">
             <li className="nav-item">
-              <NavLink to="/about" className="nav-link text-muted">
+              <NavLink to="/about" className={navLinkClass} onClick={scrollToTop}>
                 About
               </NavLink>
             </li>
 
             <li className="nav-item">
-              <NavLink to="/product" className="nav-link text-muted">
+              <NavLink
+                to="/product"
+                className={navLinkClass}
+                onClick={scrollToTop}
+              >
                 Product
               </NavLink>
             </li>
 
             <li className="nav-item">
-              <NavLink to="/pricing" className="nav-link text-muted">
+              <NavLink to="/pricing" className={navLinkClass} onClick={scrollToTop}>
                 Pricing
               </NavLink>
             </li>
 
             <li className="nav-item">
-              <NavLink to="/support" className="nav-link text-muted">
+              <NavLink to="/support" className={navLinkClass} onClick={scrollToTop}>
                 Support
               </NavLink>
             </li>
@@ -105,11 +115,8 @@ const Navbar = () => {
               <li className="nav-item">
                 <NavLink
                   to="/signup"
-                  className={({ isActive }) =>
-                    isActive
-                      ? "nav-link active text-primary fw-semibold"
-                      : "nav-link text-muted"
-                  }
+                  className={navLinkClass}
+                  onClick={scrollToTop}
                 >
                   Signup
                 </NavLink>

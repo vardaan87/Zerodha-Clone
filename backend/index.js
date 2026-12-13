@@ -1,15 +1,15 @@
 require("dotenv").config();
 const express = require("express");
 const app = express();
-const mongoose = require("mongoose");
 const cors = require("cors");
 const bodyParser = require("body-parser");
 const cookieParser = require("cookie-parser");
 
-const HoldingsModel = require("./model/HoldingsModel");
-const PositionsModel = require("./model/PositionsModel");
-const OrdersModel = require("./model/OrdersModel");
-const { Signup, Login } = require("./controllers/AuthController");
+const connectDB = require("./config/database");
+const authRoutes = require("./routes/authRoutes");
+const tradingRoutes = require("./routes/tradingRoutes");
+
+const PORT = process.env.PORT || 3000;
 
 app.use(
   cors({
@@ -24,83 +24,20 @@ app.use(
 app.use(bodyParser.json());
 app.use(cookieParser());
 
-// Connect to MongoDB
-const uri = process.env.MONGO_URL;
+// Routes
+app.use(authRoutes);
+app.use(tradingRoutes);
 
-main()
-  .then((res) => console.log("connected to DB"))
-  .catch((err) => console.log(err));
+async function startServer() {
+  await connectDB();
+  console.log("connected to DB");
 
-async function main() {
-  await mongoose.connect(uri);
+  app.listen(PORT, () => {
+    console.log(`app is running at port http://localhost:${PORT}`);
+  });
 }
 
-//Routers
-app.get("/", (req, res) => {
-  res.send("HEY");
-});
-
-app.get("/allHoldings", async (req, res) => {
-  let allHoldings = await HoldingsModel.find({});
-  res.json(allHoldings);
-});
-
-app.get("/allPositions", async (req, res) => {
-  let allPositions = await PositionsModel.find({});
-  res.json(allPositions);
-});
-
-app.post("/newOrder", async (req, res) => {
-  let newOrder = new OrdersModel({
-    name: req.body.name,
-    qty: req.body.qty,
-    price: req.body.price,
-    mode: req.body.mode,
-  });
-
-  newOrder.save();
-
-  res.send("Order Saved");
-});
-
-app.post("/api/auth/logout", (req, res) => {
-  res.clearCookie("token", {
-    httpOnly: true,
-    sameSite: "lax", // use "none" + secure:true in production
-    secure: false,
-  });
-
-  return res.json({ success: true });
-});
-
-//AuthRoute
-app.post("/signup", Signup);
-
-app.post("/login", Login);
-
-const jwt = require("jsonwebtoken");
-
-app.post("/verify", (req, res) => {
-  const token = req.cookies.token;
-
-  if (!token) {
-    return res.json({ status: false });
-  }
-
-  try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    return res.json({
-      status: true,
-      user: decoded.username,
-    });
-  } catch (err) {
-    return res.json({ status: false });
-  }
-});
-
-//Start the server
-const PORT = process.env.PORT || 3002;
-
-app.listen(PORT, () => {
-  console.log(`app is running at port http://localhost:${PORT}`);
+startServer().catch((err) => {
+  console.error("Failed to start server:", err);
+  process.exitCode = 1;
 });
