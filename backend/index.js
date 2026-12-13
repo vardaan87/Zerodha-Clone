@@ -4,12 +4,25 @@ const app = express();
 const mongoose = require("mongoose");
 const cors = require("cors");
 const bodyParser = require("body-parser");
+const cookieParser = require("cookie-parser");
+
 const HoldingsModel = require("./model/HoldingsModel");
 const PositionsModel = require("./model/PositionsModel");
 const OrdersModel = require("./model/OrdersModel");
+const { Signup, Login } = require("./controllers/AuthController");
 
-app.use(cors());
+app.use(
+  cors({
+    origin: "http://localhost:5173", // frontend URL
+    credentials: true, // allow cookies
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  }),
+);
+
+// Body parsers
 app.use(bodyParser.json());
+app.use(cookieParser());
 
 // Connect to MongoDB
 const uri = process.env.MONGO_URL;
@@ -48,6 +61,41 @@ app.post("/newOrder", async (req, res) => {
   newOrder.save();
 
   res.send("Order Saved");
+});
+
+app.post("/api/auth/logout", (req, res) => {
+  res.clearCookie("token", {
+    httpOnly: true,
+    sameSite: "lax", // use "none" + secure:true in production
+    secure: false,
+  });
+
+  return res.json({ success: true });
+});
+
+//AuthRoute
+app.post("/signup", Signup);
+
+app.post("/login", Login);
+
+const jwt = require("jsonwebtoken");
+
+app.post("/verify", (req, res) => {
+  const token = req.cookies.token;
+
+  if (!token) {
+    return res.json({ status: false });
+  }
+
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    return res.json({
+      status: true,
+      user: decoded.username,
+    });
+  } catch (err) {
+    return res.json({ status: false });
+  }
 });
 
 //Start the server

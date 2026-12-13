@@ -1,6 +1,49 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useCookies } from "react-cookie";
+import axios from "axios";
 
 const Navbar = () => {
+  const navigate = useNavigate();
+  const [cookies, removeCookie] = useCookies([]);
+  const [username, setUsername] = useState(null);
+
+  useEffect(() => {
+    const verifyCookie = async () => {
+      if (!cookies.token) {
+        setUsername(null);
+        return;
+      }
+
+      try {
+        const { data } = await axios.post(
+          "http://localhost:3002/verify",
+          {},
+          { withCredentials: true }
+        );
+
+        const { status, user } = data;
+        if (status) {
+          setUsername(user);
+        } else {
+          removeCookie("token");
+          setUsername(null);
+        }
+      } catch (error) {
+        removeCookie("token");
+        setUsername(null);
+      }
+    };
+
+    verifyCookie();
+  }, [cookies, removeCookie]);
+
+  const logout = () => {
+    removeCookie("token");
+    setUsername(null);
+    navigate("/signup");
+  };
+
   return (
     <nav className="navbar navbar-expand-lg bg-body-tertiary border-bottom sticky-top">
       <div className="container p-1">
@@ -13,9 +56,6 @@ const Navbar = () => {
           type="button"
           data-bs-toggle="collapse"
           data-bs-target="#navbarSupportedContent"
-          aria-controls="navbarSupportedContent"
-          aria-expanded="false"
-          aria-label="Toggle navigation"
         >
           <span className="navbar-toggler-icon"></span>
         </button>
@@ -23,65 +63,58 @@ const Navbar = () => {
         <div className="collapse navbar-collapse" id="navbarSupportedContent">
           <ul className="navbar-nav ms-auto mb-2 mb-lg-0">
             <li className="nav-item">
-              <NavLink
-                to="/signup"
-                className={({ isActive }) =>
-                  isActive
-                    ? "nav-link active text-primary fw-semibold"
-                    : "nav-link text-muted"
-                }
-              >
-                Signup
-              </NavLink>
-            </li>
-            <li className="nav-item">
-              <NavLink
-                to="/about"
-                className={({ isActive }) =>
-                  isActive
-                    ? "nav-link active text-primary fw-semibold"
-                    : "nav-link text-muted"
-                }
-              >
+              <NavLink to="/about" className="nav-link text-muted">
                 About
               </NavLink>
             </li>
+
             <li className="nav-item">
-              <NavLink
-                to="/product"
-                className={({ isActive }) =>
-                  isActive
-                    ? "nav-link active text-primary fw-semibold"
-                    : "nav-link text-muted"
-                }
-              >
+              <NavLink to="/product" className="nav-link text-muted">
                 Product
               </NavLink>
             </li>
+
             <li className="nav-item">
-              <NavLink
-                to="/pricing"
-                className={({ isActive }) =>
-                  isActive
-                    ? "nav-link active text-primary fw-semibold"
-                    : "nav-link text-muted"
-                }
-              >
+              <NavLink to="/pricing" className="nav-link text-muted">
                 Pricing
               </NavLink>
             </li>
+
             <li className="nav-item">
-              <NavLink
-                to="/support"
-                className={({ isActive }) =>
-                  isActive
-                    ? "nav-link active text-primary fw-semibold"
-                    : "nav-link text-muted"
-                }
-              >
+              <NavLink to="/support" className="nav-link text-muted">
                 Support
               </NavLink>
             </li>
+
+            {/* 🔐 AUTH BASED UI */}
+            {username ? (
+              <>
+                <li className="nav-item d-flex align-items-center ms-3 fw-semibold">
+                  Hi, {username}
+                </li>
+                <li className="nav-item ms-3">
+                  <button
+                    onClick={logout}
+                    className="btn btn-outline-danger btn-sm"
+                  >
+                    Logout
+                  </button>
+                </li>
+              </>
+            ) : (
+              <li className="nav-item">
+                <NavLink
+                  to="/signup"
+                  className={({ isActive }) =>
+                    isActive
+                      ? "nav-link active text-primary fw-semibold"
+                      : "nav-link text-muted"
+                  }
+                >
+                  Signup
+                </NavLink>
+              </li>
+            )}
           </ul>
         </div>
       </div>
