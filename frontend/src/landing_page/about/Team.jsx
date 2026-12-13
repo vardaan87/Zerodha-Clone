@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 const Team = () => {
   return (
     <div className="container">
-      <div className="row border-top p-5 align-items-center">
+      <div className="row border-top p-3 p-md-5 align-items-center">
         <div className="col-12">
           <h1 className="text-center mt-5 fs-2 mb-5">People</h1>
         </div>
@@ -15,12 +15,13 @@ const Team = () => {
             style={{
               width: "220px",
               height: "220px",
+              maxWidth: "100%",
               objectFit: "cover",
               objectPosition: "center top",
             }}
           />
-          <h3 className="mt-4 fcol">Mukul Kumar</h3>
-          <h5 className="fs-6 fcol">Founder & CEO</h5>
+          <h3 className="mt-4 text-body">Mukul Kumar</h3>
+          <h5 className="fs-6 text-body">Founder & CEO</h5>
         </div>
         <div className="col-12 col-md-8 text-muted lh-base">
           <p>

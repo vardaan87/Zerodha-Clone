@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 
 const Hero = () => {
   return (
-    <div className="container text-center  fcol mt-5 border-bottom">
+    <div className="container text-center text-body mt-4 mt-md-5 py-3 py-md-4 border-bottom">
       <h1 className="fs-2 ">Zerodha Products</h1>
       <h3 className="text-muted fs-4 mt-3">
         Sleek, modern, and intuitive trading platforms

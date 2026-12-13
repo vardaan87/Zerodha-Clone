@@ -1,13 +1,13 @@
 const Hero = () => {
   return (
     <div className="container  mt-5">
-      <div className="d-flex justify-content-between">
-        <h1 className="fs-2 fcol">Support Portal</h1>
-        <button className="btn btn-primary fs-6 signup">My Tickets</button>
+      <div className="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
+        <h1 className="fs-2 text-body">Support Portal</h1>
+        <button className="btn btn-primary fs-6">My Tickets</button>
       </div>
-      <div class="input-group input-group-lg mt-3 tex-muted mb-5">
-        <span class="input-group-text" id="inputGroup-sizing-lg">
-          <i class="fa fa-search" aria-hidden="true"></i>
+      <div className="input-group input-group-lg mt-3 text-muted mb-5">
+        <span className="input-group-text" id="inputGroup-sizing-lg">
+          <i className="fa fa-search" aria-hidden="true"></i>
         </span>
         <input
           type="text"

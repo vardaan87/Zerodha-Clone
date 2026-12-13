@@ -1,21 +1,9 @@
-import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { ToastContainer, toast } from "react-toastify";
 
 const Login = () => {
   const navigate = useNavigate();
-  const [inputValue, setInputValue] = useState({
-    email: "",
-    password: "",
-  });
-
-  const { email, password } = inputValue;
-
-  const handleOnChange = (e) => {
-    const { name, value } = e.target;
-    setInputValue({ ...inputValue, [name]: value });
-  };
 
   const handleError = (err) => toast.error(err, { position: "bottom-left" });
 
@@ -24,148 +12,96 @@ const Login = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const email = e.target.email.value;
+    const password = e.target.password.value;
+
     try {
       const { data } = await axios.post(
-        "http://localhost:3002/login",
-        inputValue,
-        { withCredentials: true }
+        `${import.meta.env.VITE_API_URL}/login`,
+        {
+          email,
+          password,
+        },
+        { withCredentials: true },
       );
 
       const { success, message } = data;
 
       if (success) {
         handleSuccess(message);
-        setTimeout(() => navigate("/"), 1000);
+        e.target.reset();
+        navigate("/");
       } else {
         handleError(message);
       }
     } catch (error) {
-      console.log(error);
+      handleError(
+        error.response?.data?.message ||
+          "Unable to connect to the server. Please try again.",
+      );
     }
-
-    setInputValue({ email: "", password: "" });
   };
 
   return (
-    <div style={styles.page}>
-      <div style={styles.form_container}>
-        <h2 style={styles.heading}>Login Account</h2>
+    <main className="container py-5">
+      <div className="row justify-content-center">
+        <div className="col-12 col-sm-10 col-md-7 col-lg-5 col-xl-4">
+          <div className="card border shadow-sm">
+            <div className="card-body p-4 p-md-5">
+              <h1 className="h3 text-center mb-2">Welcome back</h1>
+              <p className="text-secondary text-center mb-4">
+                Log in to your Zerodha account.
+              </p>
 
-        <form onSubmit={handleSubmit} style={styles.form}>
-          <div style={styles.field}>
-            <label style={styles.label}>Email</label>
-            <input
-              style={styles.input}
-              type="email"
-              name="email"
-              value={email}
-              placeholder="Enter your email"
-              onChange={handleOnChange}
-            />
+              <form onSubmit={handleSubmit} className="d-grid gap-3">
+                <div>
+                  <label className="form-label" htmlFor="login-email">
+                    Email
+                  </label>
+                  <input
+                    className="form-control"
+                    id="login-email"
+                    type="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    autoComplete="email"
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label className="form-label" htmlFor="login-password">
+                    Password
+                  </label>
+                  <input
+                    className="form-control"
+                    id="login-password"
+                    type="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    autoComplete="current-password"
+                    required
+                  />
+                </div>
+
+                <button className="btn btn-primary w-100 mt-2" type="submit">
+                  Log in
+                </button>
+
+                <p className="text-center text-secondary mb-0">
+                  Don’t have an account?
+                  <Link to="/signup" className="link-primary fw-semibold">
+                    Sign up
+                  </Link>
+                </p>
+              </form>
+            </div>
           </div>
-
-          <div style={styles.field}>
-            <label style={styles.label}>Password</label>
-            <input
-              style={styles.input}
-              type="password"
-              name="password"
-              value={password}
-              placeholder="Enter your password"
-              onChange={handleOnChange}
-            />
-          </div>
-
-          <button style={styles.button} type="submit">
-            Submit
-          </button>
-
-          <span style={styles.text}>
-            Already have an account?{" "}
-            <Link to="/signup" style={styles.link}>
-              Signup
-            </Link>
-          </span>
-        </form>
+        </div>
       </div>
-
       <ToastContainer />
-    </div>
+    </main>
   );
-};
-
-const styles = {
-  page: {
-    height: "100vh",
-    width: "100vw",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
-    background:
-      "linear-gradient(90deg, rgba(2,0,36,1) 0%, rgba(143,187,204,1) 35%, rgba(0,212,255,1) 100%)",
-    fontFamily: "Verdana, Geneva, Tahoma, sans-serif",
-  },
-
-  form_container: {
-    backgroundColor: "#fff",
-    padding: "2rem 3rem",
-    borderRadius: "0.5rem",
-    width: "100%",
-    maxWidth: "400px",
-    boxShadow: "8px 8px 24px rgba(66, 68, 90, 1)",
-  },
-
-  heading: {
-    margin: "1rem 0",
-    padding: "0.6rem 0",
-    color: "rgba(0, 212, 255, 1)",
-    textAlign: "center",
-  },
-
-  form: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "1.4rem",
-  },
-
-  field: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "0.3rem",
-  },
-
-  label: {
-    fontSize: "1.2rem",
-    color: "#656262",
-  },
-
-  input: {
-    border: "none",
-    borderBottom: "1px solid gray",
-    padding: "0.5rem",
-    fontSize: "1.1rem",
-    outline: "none",
-  },
-
-  button: {
-    backgroundColor: "rgba(0, 212, 255, 1)",
-    color: "#fff",
-    border: "none",
-    padding: "0.6rem",
-    fontSize: "1rem",
-    cursor: "pointer",
-    borderRadius: "0.3rem",
-  },
-
-  text: {
-    textAlign: "center",
-    fontSize: "0.9rem",
-  },
-
-  link: {
-    textDecoration: "none",
-    color: "rgba(0, 212, 255, 1)",
-  },
 };
 
 export default Login;

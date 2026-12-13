@@ -1,8 +1,8 @@
 const AccountCharges = () => {
   return (
-    <div className="container my-5 p-5">
+    <div className="container my-4 my-md-5 p-3 p-md-5">
       {/* ---- Charges for account opening ---- */}
-      <h4 className="mb-3 fcol">Charges for account opening</h4>
+      <h4 className="mb-3 text-body">Charges for account opening</h4>
 
       <div className="table-responsive mb-5">
         <table className="table table-bordered align-middle">
@@ -36,7 +36,7 @@ const AccountCharges = () => {
       </div>
 
       {/* ---- Demat AMC ---- */}
-      <h4 className="mb-3 fcol">Demat AMC (Annual Maintenance Charge)</h4>
+      <h4 className="mb-3 text-body">Demat AMC (Annual Maintenance Charge)</h4>
 
       <div className="table-responsive mb-2">
         <table className="table table-bordered align-middle">
@@ -73,7 +73,7 @@ const AccountCharges = () => {
       </p>
 
       {/* ---- Charges for optional value added services ---- */}
-      <h4 className="mt-5 mb-3 fcol">
+      <h4 className="mt-5 mb-3 text-body">
         Charges for optional value added services
       </h4>
 

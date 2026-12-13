@@ -6,22 +6,20 @@ const LeftSection = ({
   learnMore,
   googlePlay,
   appStore,
-  marginTop,
 }) => {
   return (
     <div className="container">
-      <div className="row">
-        <div className="col p-5 ">
-          <img src={imageUrl} alt="no image" style={{ height: "85%" }} />
+      <div className="row align-items-center g-3">
+        <div className="col-12 col-md-6 p-3 p-md-5">
+          <img src={imageUrl} alt={productName} className="img-fluid" />
         </div>
-        <div className="col p-5" style={{ marginTop: "30px" }}>
+        <div className="col-12 col-md-6 p-3 p-md-5">
           <h1 className="fs-3">{productName}</h1>
           <p>{productDescription}</p>
-          <div>
+          <div className="d-flex flex-wrap gap-3">
             <a
               href={tryDemo}
               className="text-decoration-none"
-              style={{ marginRight: "70px" }}
             >
               Try Demo &nbsp;
               <i className="fa fa-long-arrow-right" aria-hidden="true"></i>
@@ -31,12 +29,12 @@ const LeftSection = ({
               <i className="fa fa-long-arrow-right" aria-hidden="true"></i>
             </a>
           </div>
-          <div className="mt-4">
-            <a href={googlePlay} style={{ marginRight: "20px" }}>
-              <img src="images/googlePlayBadge.svg" />
+          <div className="mt-4 d-flex flex-wrap align-items-center gap-3">
+            <a href={googlePlay}>
+              <img src="images/googlePlayBadge.svg" alt="Get it on Google Play" className="img-fluid" />
             </a>
             <a href={appStore}>
-              <img src="images/appstoreBadge.svg" />
+              <img src="images/appstoreBadge.svg" alt="Download on the App Store" className="img-fluid" />
             </a>
           </div>
         </div>

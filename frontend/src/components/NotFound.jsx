@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 
 const NotFound = () => {
   return (
-    <div className="d-flex flex-column justify-content-center align-items-center vh-100 text-center bg-light">
+    <main className="container d-flex flex-column justify-content-center align-items-center text-center bg-light py-5">
       <h1 className="display-1 fw-bold text-primary">404</h1>
       <h2 className="fs-2 mb-3 text-dark">Oops! Page Not Found</h2>
       <p className="text-secondary mb-4 px-3">
@@ -15,7 +15,7 @@ const NotFound = () => {
       >
         Go Back Home
       </Link>
-    </div>
+    </main>
   );
 };
 

@@ -1,87 +1,85 @@
+import { Link } from "react-router-dom";
+
 const Footer = () => {
   const company = [
-    "About",
-    "Products",
-    "Pricing",
-    "Referral programme",
-    "Careers",
-    "Zerodha.tech",
-    "Press & media",
-    "Zerodha cares (CSR)",
+    { label: "About", to: "/about" },
+    { label: "Products", to: "/product" },
+    { label: "Pricing", to: "/pricing" },
+    { label: "Referral programme" },
+    { label: "Careers" },
+    { label: "Zerodha.tech" },
+    { label: "Press & media" },
+    { label: "Zerodha cares (CSR)" },
   ];
 
   const support = [
-    "Contact",
-    "Support portal",
-    "Z-Connect blog",
-    "List of charges",
-    "Downloads & resources",
+    { label: "Contact", to: "/support" },
+    { label: "Support portal", to: "/support" },
+    { label: "Z-Connect blog" },
+    { label: "List of charges", to: "/pricing" },
+    { label: "Downloads & resources" },
   ];
 
-  const account = ["Open an account", "Fund transfer", "60 day challenge"];
+  const account = [
+    { label: "Open an account", to: "/signup" },
+    { label: "Log in", to: "/login" },
+    { label: "Fund transfer" },
+    { label: "60 day challenge" },
+  ];
+  const renderLinks = (links) =>
+    links.map(({ label, to }) => {
+      const className = "d-block text-muted text-decoration-none mb-1";
+      return to ? (
+        <Link key={label} to={to} className={className}>
+          {label}
+        </Link>
+      ) : (
+        <span key={label} className={className}>
+          {label}
+        </span>
+      );
+    });
 
   return (
     <footer style={{ backgroundColor: "rgb(250, 250, 250)" }}>
       <div className="container border-top mt-5 pt-5">
         <div className="row">
           {/* Logo and Info */}
-          <div className="col-md-3 mb-4">
-            <img
-              src="images/logo.svg"
-              alt="Logo"
-              className="mb-3"
-              style={{ width: "50%" }}
-            />
+          <div className="col-12 col-sm-6 col-lg-3 mb-4">
+            <Link to="/" aria-label="Zerodha home">
+              <img
+                src="images/logo.svg"
+                alt="Logo"
+                width="180"
+                className="img-fluid mb-3"
+              />
+            </Link>
             <p className="text-muted small mb-0">
               &copy; 2010 - 2024, Not Zerodha Broking Ltd. All rights reserved.
             </p>
           </div>
 
           {/* Company Links */}
-          <div className="col-md-3 mb-4">
+          <div className="col-12 col-sm-6 col-lg-3 mb-4">
             <p className="fw-bold mb-2">Company</p>
-            {company.map((item) => (
-              <a
-                key={item}
-                href="#"
-                className="d-block text-muted text-decoration-none mb-1"
-              >
-                {item}
-              </a>
-            ))}
+            {renderLinks(company)}
           </div>
 
           {/* Support Links */}
-          <div className="col-md-3 mb-4">
+          <div className="col-12 col-sm-6 col-lg-3 mb-4">
             <p className="fw-bold mb-2">Support</p>
-            {support.map((item) => (
-              <a
-                key={item}
-                href="#"
-                className="d-block text-muted text-decoration-none mb-1"
-              >
-                {item}
-              </a>
-            ))}
+            {renderLinks(support)}
           </div>
 
           {/* Account Links */}
-          <div className="col-md-3 mb-4">
+          <div className="col-12 col-sm-6 col-lg-3 mb-4">
             <p className="fw-bold mb-2">Account</p>
-            {account.map((item) => (
-              <a
-                key={item}
-                href="#"
-                className="d-block text-muted text-decoration-none mb-1"
-              >
-                {item}
-              </a>
-            ))}
+            {renderLinks(account)}
           </div>
         </div>
 
         {/* Disclaimer Section */}
-        <div className="mt-5 text-muted" style={{ fontSize: "14px" }}>
+        <div className="mt-4 mt-md-5 text-muted small">
           <p>
             Zerodha Broking Ltd.: Member of NSE & BSE – SEBI Registration no.:
             INZ000031633 CDSL: Depository services through Zerodha Securities
@@ -123,8 +121,8 @@ const Footer = () => {
             allotment. In case of non allotment the funds will remain in your
             bank account. As a business we don't give stock tips, and have not
             authorized anyone to trade on behalf of others. If you find anyone
-            claiming to be part of Zerodha and offering such services, please
-            create a ticket here.
+            claiming to be part of Zerodha and offering such services, please{" "}
+            <Link to="/support">create a ticket here</Link>.
           </p>
         </div>
       </div>

@@ -22,7 +22,7 @@ const SignUp = () => {
     e.preventDefault();
     try {
       const { data } = await axios.post(
-        "http://localhost:3002/signup",
+        `${import.meta.env.VITE_API_URL}/signup`,
         inputValue,
         { withCredentials: true }
       );
@@ -38,131 +38,86 @@ const SignUp = () => {
   };
 
   return (
-    <div style={styles.page}>
-      <div style={styles.form_container}>
-        <h2 style={styles.heading}>Signup Account</h2>
+    <main className="container py-5">
+      <div className="row justify-content-center">
+        <div className="col-12 col-sm-10 col-md-7 col-lg-5 col-xl-4">
+          <div className="card border shadow-sm">
+            <div className="card-body p-4 p-md-5">
+              <h1 className="h3 text-center mb-2">Create an account</h1>
+              <p className="text-secondary text-center mb-4">
+                Open your account to get started.
+              </p>
 
-        <form onSubmit={handleSubmit} style={styles.form}>
-          <div style={styles.field}>
-            <label style={styles.label}>Email</label>
-            <input
-              style={styles.input}
-              type="email"
-              name="email"
-              value={email}
-              placeholder="Enter your email"
-              onChange={handleOnChange}
-            />
+              <form onSubmit={handleSubmit} className="d-grid gap-3">
+                <div>
+                  <label className="form-label" htmlFor="signup-email">
+                    Email
+                  </label>
+                  <input
+                    className="form-control"
+                    id="signup-email"
+                    type="email"
+                    name="email"
+                    value={email}
+                    placeholder="Enter your email"
+                    onChange={handleOnChange}
+                    autoComplete="email"
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label className="form-label" htmlFor="signup-username">
+                    Username
+                  </label>
+                  <input
+                    className="form-control"
+                    id="signup-username"
+                    type="text"
+                    name="username"
+                    value={username}
+                    placeholder="Enter your username"
+                    onChange={handleOnChange}
+                    autoComplete="username"
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label className="form-label" htmlFor="signup-password">
+                    Password
+                  </label>
+                  <input
+                    className="form-control"
+                    id="signup-password"
+                    type="password"
+                    name="password"
+                    value={password}
+                    placeholder="Enter your password"
+                    onChange={handleOnChange}
+                    autoComplete="new-password"
+                    required
+                  />
+                </div>
+
+                <button className="btn btn-primary w-100 mt-2" type="submit">
+                  Sign up
+                </button>
+
+                <p className="text-center text-secondary mb-0">
+                  Already have an account?{" "}
+                  <Link to="/login" className="link-primary fw-semibold">
+                    Login
+                  </Link>
+                </p>
+              </form>
+            </div>
           </div>
-
-          <div style={styles.field}>
-            <label style={styles.label}>Username</label>
-            <input
-              style={styles.input}
-              type="text"
-              name="username"
-              value={username}
-              placeholder="Enter your username"
-              onChange={handleOnChange}
-            />
-          </div>
-
-          <div style={styles.field}>
-            <label style={styles.label}>Password</label>
-            <input
-              style={styles.input}
-              type="password"
-              name="password"
-              value={password}
-              placeholder="Enter your password"
-              onChange={handleOnChange}
-            />
-          </div>
-
-          <button style={styles.button} type="submit">
-            Submit
-          </button>
-
-          <span>
-            Already have an account?{" "}
-            <Link to="/login" style={styles.link}>
-              Login
-            </Link>
-          </span>
-        </form>
+        </div>
       </div>
       <ToastContainer />
-    </div>
+    </main>
   );
-};
-
-const styles = {
-  page: {
-    height: "100vh",
-    width: "100vw",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
-    background:
-      "linear-gradient(90deg, rgba(2,0,36,1) 0%, rgba(143,187,204,1) 35%, rgba(0,212,255,1) 100%)",
-    fontFamily: "Verdana, Geneva, Tahoma, sans-serif",
-  },
-
-  form_container: {
-    backgroundColor: "#fff",
-    padding: "2rem 3rem",
-    borderRadius: "0.5rem",
-    width: "100%",
-    maxWidth: "400px",
-    boxShadow: "8px 8px 24px rgba(66, 68, 90, 1)",
-  },
-
-  heading: {
-    margin: "1rem 0",
-    padding: "0.6rem 0",
-    color: "rgba(0, 212, 255, 1)",
-    textAlign: "center",
-  },
-
-  form: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "1.4rem",
-  },
-
-  field: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "0.3rem",
-  },
-
-  label: {
-    fontSize: "1.2rem",
-    color: "#656262",
-  },
-
-  input: {
-    border: "none",
-    borderBottom: "1px solid gray",
-    padding: "0.5rem",
-    fontSize: "1.1rem",
-    outline: "none",
-  },
-
-  button: {
-    backgroundColor: "rgba(0, 212, 255, 1)",
-    color: "#fff",
-    border: "none",
-    padding: "0.6rem",
-    fontSize: "1rem",
-    cursor: "pointer",
-    borderRadius: "0.3rem",
-  },
-
-  link: {
-    textDecoration: "none",
-    color: "rgba(0, 212, 255, 1)",
-  },
 };
 
 export default SignUp;

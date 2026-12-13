@@ -1,14 +1,14 @@
 const Hero = () => {
   return (
     <div className="container">
-      <div className="row" style={{ padding: "100px 10px" }}>
-        <h2 className="fs-3 text-center fcol">
+      <div className="row py-5 px-2">
+        <h2 className="fs-3 text-center text-body">
           We pioneered the discount broking model in India. <br />
           Now, we are breaking ground with our technology.
         </h2>
       </div>
-      <div className="row border-top mt-3 p-5 fs-6 text-muted lh-base">
-        <div className="col p-5 ">
+      <div className="row border-top mt-3 p-3 p-md-5 fs-6 text-muted lh-base">
+        <div className="col-12 col-md-6 p-3 p-md-5">
           <p>
             We kick-started operations on the 15th of August, 2010 with the goal
             of breaking all barriers that traders and investors face in India in
@@ -26,7 +26,7 @@ const Hero = () => {
             15% of all Indian retail trading volumes.
           </p>
         </div>
-        <div className="col p-5">
+        <div className="col-12 col-md-6 p-3 p-md-5">
           <p>
             In addition, we run a number of popular open online educational and
             community initiatives to empower retail traders and investors.

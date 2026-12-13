@@ -1,6 +1,6 @@
 const OpenAccount = () => {
   return (
-    <div className="container p-5">
+    <div className="container p-3 p-md-5">
       <div className="row text-center ">
         <h2 className="mt-5 fs-4"> Open a Zerodha Account</h2>
         <p className="fs-6">
@@ -8,7 +8,7 @@ const OpenAccount = () => {
           F&O trades.
         </p>
         <div className="d-flex justify-content-center">
-          <button className="btn btn-primary fs-5 px-4 py-2 signup">
+          <button className="btn btn-primary fs-5 px-4 py-2">
             Sign up for free
           </button>
         </div>

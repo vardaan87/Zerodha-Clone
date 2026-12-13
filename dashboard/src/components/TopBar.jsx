@@ -3,7 +3,7 @@ import Menu from "./Menu";
 const TopBar = () => {
   return (
     <div className="topbar-container">
-      <div className="indices-container">
+      <div className="indices-container d-none d-xl-flex">
         <div className="nifty">
           <p className="index">NIFTY 50</p>
           <p className="index-points">{100.2} </p>
