@@ -208,7 +208,7 @@ const Navbar = () => {
           >
             <div className="row row-cols-2 row-cols-lg-4 g-2 mx-0">
               {[
-                { name: "Kite", description: "Trading platform", image: kiteLogo, to: username ? "http://localhost:5174/" : "/login" },
+                { name: "Kite", description: "Trading platform", image: kiteLogo, to: username ? "http://localhost:5174/" : "/login?redirect=dashboard" },
                 { name: "Console", description: "Backoffice", image: consoleLogo, to: "/product#console" },
                 { name: "Kite Connect", description: "Trading APIs", image: kiteConnectLogo, to: "/product#kite-connect" },
                 { name: "Coin", description: "Mutual funds", image: coinLogo, to: "/product#coin" },

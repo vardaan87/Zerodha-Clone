@@ -30,6 +30,10 @@ const Login = () => {
       if (success) {
         handleSuccess(message);
         e.target.reset();
+        if (new URLSearchParams(window.location.search).get("redirect") === "dashboard") {
+          window.location.assign("http://localhost:5174/");
+          return;
+        }
         navigate("/");
       } else {
         handleError(message);
