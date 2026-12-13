@@ -4,7 +4,6 @@ import { ToastContainer, toast } from "react-toastify";
 
 const Login = () => {
   const navigate = useNavigate();
-
   const handleError = (err) => toast.error(err, { position: "bottom-left" });
 
   const handleSuccess = (msg) =>
@@ -30,7 +29,10 @@ const Login = () => {
       if (success) {
         handleSuccess(message);
         e.target.reset();
-        if (new URLSearchParams(window.location.search).get("redirect") === "dashboard") {
+        if (
+          new URLSearchParams(window.location.search).get("redirect") ===
+          "dashboard"
+        ) {
           window.location.assign("http://localhost:5174/");
           return;
         }
